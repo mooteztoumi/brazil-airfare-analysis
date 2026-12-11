@@ -11,7 +11,7 @@ Running record of what has been done in this project, decisions made, and open n
 - **Airport metadata available**: `airports.py` builds `airports.csv` (259 codes, from OurAirports: name, city, state, region N/NE/CO/SE/S, lat/lon). 244 match directly. 14 were recoded or replaced airports, mapped by hand and checked by city (e.g. SJTC→Bauru/Arealva SBAE, SBQV/SBVC are the old and new Vitória da Conquista airports). Only SBGS (6 seats in total) is unmatched. `add_route_info(df)` adds great-circle `distance_km` plus origin/dest state and region. Check: SBRJ–SBSP comes out at 365 km.
 - **Real fares available**: `ipca.py` holds the monthly IPCA (BCB SGS 433, 2002-01 to 2026-08) cached in `ipca_433.csv`. `load(..., real=True)` adds `fare_real` in base-month BRL. The base defaults to the latest IPCA month (currently 2026-08); pass `base=(year, month)` to change it. Refresh the series with `python ipca.py`.
 
-- **Git repository initialised (2026-12-11)**: `main` branch, first commit `d44d5f8`. `.gitignore` excludes the 2.5 GB of raw CSVs, `*.parquet`, `_build/`, `powerbi/`, `*.pbix`/`*.pbip` and `__pycache__`, but keeps the small lookup caches (`airports.csv`, `ipca_433.csv`, `fuel_fx.csv`). Tracked: 25 files, 7.9 MB. `README.md` is the portfolio write-up; `docs/index.html` is the HTML dashboard, ready for GitHub Pages; `docs/images/*.png` are the 7 page screenshots. Not yet pushed to GitHub (repo name decided: `brazil-airfare-analysis`, public).
+- **Git repository initialised (2026-12-11)**: `main` branch, first commit `d44d5f8`. `.gitignore` excludes the 2.5 GB of raw CSVs, `*.parquet`, `_build/`, `powerbi/`, `*.pbix`/`*.pbip` and `__pycache__`, but keeps the small lookup caches (`airports.csv`, `ipca_433.csv`, `fuel_fx.csv`). Tracked: 25 files, 7.9 MB. `README.md` is the portfolio write-up; `docs/index.html` is the HTML dashboard, ready for GitHub Pages; `docs/images/*.png` are the 7 page screenshots. **Pushed to GitHub**: https://github.com/mooteztoumi/brazil-airfare-analysis (public, `origin/main`). Dashboard URL (once Pages is on): https://mooteztoumi.github.io/brazil-airfare-analysis/
 
 ## Data findings (from validating the build)
 
@@ -71,12 +71,16 @@ Built by Claude at the user's request. The user still plans to practise building
 
 ## Next steps
 
-1. Push to GitHub (`brazil-airfare-analysis`, public), enable Pages from `main` + `/docs`, then fix the `YOUR-USERNAME` placeholder in README.md.
+1. Enable GitHub Pages (Settings > Pages > Deploy from a branch > `main` > `/docs`) and check the dashboard loads.
 2. The user reviews the dashboard and asks for changes. Edit `powerbi_build.py` / `html_template.html` and rebuild.
 2. The user continues practising Power BI with their own file (build guide doc).
 3. Optional analysis: AZU's premium on shared routes; capacity data (ANAC statistical database) to explain 2022 vs 2026.
 
 ## Log
+
+### 2026-12-11 (2)
+
+User published the repo from VS Code (Publish Branch): https://github.com/mooteztoumi/brazil-airfare-analysis, public, 3 commits, README and images render. README demo link set to the user's username (`mooteztoumi`). GitHub Pages URL not live yet when checked (Pages not enabled, or still deploying).
 
 ### 2026-12-11
 
