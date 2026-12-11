@@ -2,7 +2,7 @@
 
 **What actually drives the price of a flight in Brazil?** An end-to-end analysis of 83.4 million fare records published by ANAC, Brazil's civil aviation regulator, covering every domestic ticket sold at published adult fares from 2002 to August 2026.
 
-**[→ Open the interactive dashboard](https://YOUR-USERNAME.github.io/brazil-airfare-analysis/)**
+**[→ Open the interactive dashboard](https://mooteztoumi.github.io/brazil-airfare-analysis/)**
 
 ![Overview page](docs/images/01-overview.png)
 
