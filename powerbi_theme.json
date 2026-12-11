@@ -1,0 +1,44 @@
+{
+  "name": "Brazil Airfare",
+  "dataColors": [
+    "#0F4C81",
+    "#F2A900",
+    "#2E9E6B",
+    "#8E5CB5",
+    "#D64545",
+    "#4BA3C3",
+    "#9AA5B1",
+    "#6B4E16"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2433",
+  "tableAccent": "#0F4C81",
+  "good": "#2E9E6B",
+  "neutral": "#F2A900",
+  "bad": "#D64545",
+  "maximum": "#0F4C81",
+  "center": "#9CC3E0",
+  "minimum": "#EAF2F8",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1B2433" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1B2433" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#1B2433" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 9, "color": "#5B6675" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E3E8EF" } }, "radius": 8 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#1B2433" } }, "fontSize": 12, "fontFamily": "Segoe UI Semibold", "alignment": "left" }],
+        "padding": [{ "top": 12, "bottom": 12, "left": 14, "right": 14 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F4F6F9" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F4F6F9" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

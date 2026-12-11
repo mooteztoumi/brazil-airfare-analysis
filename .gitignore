@@ -1,0 +1,35 @@
+# --- Raw ANAC microdata (2.5 GB, 296 CSVs) -------------------------
+# Not committed: too large for GitHub. Download from ANAC:
+# https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/microdados-de-tarifas-aereas-comercializadas
+anac 20*/
+*.CSV
+
+# ...but keep the small lookup caches (makes the repo reproducible offline)
+!airports.csv
+!ipca_433.csv
+!fuel_fx.csv
+
+# --- Generated / derived data --------------------------------------
+*.parquet
+_build/
+powerbi/
+anac_data/
+
+# --- Power BI ------------------------------------------------------
+*.pbix
+*.pbip
+.pbi/
+*.abf
+
+# --- Python --------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS / editor ---------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

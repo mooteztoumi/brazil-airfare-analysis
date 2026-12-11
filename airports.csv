@@ -1,0 +1,260 @@
+icao,iata,name,city,state,region,lat,lon,source
+SBAA,CDJ,Conceição do Araguaia Airport,Conceição do Araguaia,PA,N,-8.34835,-49.301498,ident
+SBAC,ARX,Aracati Dragão do Mar Regional Airport,Aracati,CE,NE,-4.568896,-37.805135,ident
+SBAE,JTC,Bauru/Arealva–Moussa Nakhal Tobias State Airport,Bauru,SP,SE,-22.160755,-49.070325,ident
+SBAQ,AQA,Araraquara Airport,Araraquara,SP,SE,-21.812,-48.132999,ident
+SBAR,AJU,Aracaju - Santa Maria Airport,Aracaju,SE,NE,-10.98394,-37.072873,ident
+SBAT,AFL,Piloto Osvaldo Marques Dias Airport,Alta Floresta,MT,CO,-9.866389,-56.106298,ident
+SBAU,ARU,Araçatuba Airport,Araçatuba,SP,SE,-21.141479,-50.424575,ident
+SBAX,AAX,Romeu Zema Airport,Araxá,MG,SE,-19.5632,-46.9604,ident
+SBBE,BEL,Val de Cans/Júlio Cezar Ribeiro International Airport,Belém,PA,N,-1.379279,-48.476207,ident
+SBBG,BGX,Comandante Gustavo Kraemer Airport,Bagé,RS,S,-31.390499,-54.112202,ident
+SBBH,PLU,Pampulha - Carlos Drummond de Andrade Airport,Belo Horizonte,MG,SE,-19.85074,-43.950316,ident
+SBBR,BSB,Presidente Juscelino Kubitschek International Airport,Brasília,DF,CO,-15.869167,-47.920834,ident
+SBBT,BAT,Chafei Amsei Airport,Barretos,SP,SE,-20.584631,-48.594125,ident
+SBBU,,Bauru Airport,Bauru,SP,SE,-22.344999,-49.053799,ident
+SBBV,BVB,Atlas Brasil Cantanhede International Airport,Boa Vista,RR,N,2.84615,-60.690648,ident
+SBBW,BPG,Barra do Garças Airport,Barra do Garças,MT,CO,-15.861417,-52.389008,ident
+SBBZ,BZC,Umberto Modiano Airport,Cabo Frio,RJ,SE,-22.770881,-41.96308,ident
+SBCA,CAC,Coronel Adalberto Mendes da Silva Airport,Cascavel,PR,S,-25.000323,-53.501208,ident
+SBCB,CFB,Cabo Frio Airport,Cabo Frio,RJ,SE,-22.921485,-42.071874,ident
+SBCD,CFC,Doctor Carlos Alberto da Costa Neves Airport,Caçador,SC,S,-26.787423,-50.939942,ident
+SBCF,CNF,Tancredo Neves International Airport,Belo Horizonte,MG,SE,-19.63571,-43.966928,ident
+SBCG,CGR,Campo Grande Airport,Campo Grande,MS,CO,-20.469998,-54.673988,ident
+SBCH,XAP,Serafin Enoss Bertaso Airport,Chapecó,SC,S,-27.134199,-52.656601,ident
+SBCI,CLN,Brig. Lysias Augusto Rodrigues Airport,Carolina,MA,NE,-7.32044,-47.458698,ident
+SBCJ,CKS,Carajás Airport,Parauapebas,PA,N,-6.117841,-50.003372,ident
+SBCM,CCM,Forquilhinha - Criciúma  Airport,Criciúma,SC,S,-28.725743,-49.424475,ident
+SBCN,CLV,Nelson Ribeiro Guimarães Airport,Caldas Novas,GO,CO,-17.725096,-48.606324,ident
+SBCO,,Canoas Air Force Base,Porto Alegre,RS,S,-29.945928,-51.144413,ident
+SBCP,CAW,Bartolomeu Lisandro Airport,Campos dos Goytacazes,RJ,SE,-21.698299,-41.301701,ident
+SBCR,CMG,Corumbá International Airport,Corumbá,MS,CO,-19.01193,-57.672772,ident
+SBCT,CWB,Curitiba-Afonso Pena International Airport,Curitiba,PR,S,-25.5285,-49.1758,ident
+SBCX,CXJ,Hugo Cantergiani Regional Airport,Caxias Do Sul,RS,S,-29.197183,-51.187647,ident
+SBCY,CGB,Várzea Grande–Marechal Rondon International Airport,Cuiabá,MT,CO,-15.6529,-56.116699,ident
+SBCZ,CZS,Cruzeiro do Sul Airport,Cruzeiro Do Sul,AC,N,-7.59991,-72.769501,ident
+SBDB,BYO,Bonito Airport,Bonito,MS,CO,-21.2473,-56.452399,ident
+SBDN,PPB,Presidente Prudente Airport,Presidente Prudente,SP,SE,-22.1751,-51.424599,ident
+SBDO,DOU,Dourados Airport,Dourados,MS,CO,-22.2019,-54.926601,ident
+SBEG,MAO,Eduardo Gomes International Airport,Manaus,AM,N,-3.03861,-60.049702,ident
+SBFC,FRC,Tenente Lund Pressoto Airport,Franca,SP,SE,-20.592199,-47.3829,manual
+SBFE,FEC,João Durval Carneiro Airport,Feira de Santana,BA,NE,-12.200694,-38.906164,manual
+SBFI,IGU,Cataratas International Airport,Foz do Iguaçu,PR,S,-25.594167,-54.489444,ident
+SBFL,FLN,Hercílio Luz International Airport,Florianópolis,SC,S,-27.670279,-48.552502,ident
+SBFN,FEN,Fernando de Noronha Airport,Fernando de Noronha,PE,NE,-3.854534,-32.423017,ident
+SBFZ,FOR,Pinto Martins International Airport,Fortaleza,CE,NE,-3.775833,-38.532222,ident
+SBGL,GIG,Rio de Janeiro Galeão – Tom Jobim International Airport,Rio De Janeiro,RJ,SE,-22.809999,-43.250557,ident
+SBGO,GYN,Santa Genoveva International Airport,Goiânia,GO,CO,-16.632,-49.220699,ident
+SBGR,GRU,São Paulo/Guarulhos–Governor André Franco Montoro International Airport,São Paulo,SP,SE,-23.431274,-46.469954,ident
+SBGS,,,,,,,,missing
+SBGU,GPB,Tancredo Thomas de Faria Airport,Guarapuava,PR,S,-25.388327,-51.52349,ident
+SBGV,GVR,Coronel Altino Machado Airport,Governador Valadares,MG,SE,-18.895882,-41.982869,ident
+SBHT,ATM,Altamira Interstate Airport,Altamira,PA,N,-3.253144,-52.253938,ident
+SBIH,ITB,Itaituba Airport,Itaituba,PA,N,-4.242131,-56.000651,ident
+SBIL,IOS,Bahia - Jorge Amado Airport,Ilhéus,BA,NE,-14.815929,-39.033458,ident
+SBIP,IPN,Usiminas Airport,Ipatinga,MG,SE,-19.470699,-42.487598,ident
+SBIZ,IMP,Prefeito Renato Moreira Airport,Imperatriz,MA,NE,-5.53129,-47.459999,ident
+SBJA,JJG,Humberto Ghizzo Bortoluzzi Regional Airport,Jaguaruna,SC,S,-28.6753,-49.0596,ident
+SBJD,QDV,Comte. Rolim Adolfo Amaro–Jundiaí State Airport,Jundiaí,SP,SE,-23.180861,-46.943921,ident
+SBJE,JJD,Comandante Ariston Pessoa Airport,Cruz,CE,NE,-2.906425,-40.357338,ident
+SBJF,JDF,Francisco de Assis Airport,Juiz de Fora,MG,SE,-21.791482,-43.386072,ident
+SBJI,JPR,Ji-Paraná Airport,Ji-Paraná,RO,N,-10.870743,-61.846675,ident
+SBJP,JPA,Presidente Castro Pinto International Airport,João Pessoa,PB,NE,-7.148691,-34.950554,ident
+SBJR,RRJ,Jacarepaguá - Roberto Marinho Airport,Rio de Janeiro,RJ,SE,-22.986773,-43.372194,ident
+SBJU,JDO,Orlando Bezerra de Menezes Airport,Juazeiro do Norte,CE,NE,-7.21932,-39.269096,ident
+SBJV,JOI,Lauro Carneiro de Loyola Airport,Joinville,SC,S,-26.224501,-48.797401,ident
+SBKG,CPV,Presidente João Suassuna Airport,Campina Grande,PB,NE,-7.269662,-35.896057,ident
+SBKP,VCP,Viracopos International Airport,Campinas,SP,SE,-23.007404,-47.134502,ident
+SBLE,LEC,Coronel Horácio de Mattos Airport,Lençóis,BA,NE,-12.4823,-41.277,ident
+SBLJ,LAJ,Lages Airport,Lages,SC,S,-27.782101,-50.281502,ident
+SBLO,LDB,Governor José Richa Airport,Londrina,PR,S,-23.334375,-51.128365,ident
+SBLP,LAZ,Bom Jesus da Lapa Airport,Bom Jesus da Lapa,BA,NE,-13.2621,-43.4081,ident
+SBMA,MAB,João Correa da Rocha Airport,Marabá,PA,N,-5.36859,-49.138,ident
+SBMD,MEU,Monte Dourado - Serra do Areão Airport,Almeirim,PA,N,-0.889839,-52.6022,ident
+SBME,MEA,Macaé Benedito Lacerda Airport,Macaé,RJ,SE,-22.343,-41.765999,ident
+SBMG,MGF,Regional de Maringá - Sílvio Name Júnior Airport,Maringá,PR,S,-23.47606,-52.016187,ident
+SBMK,MOC,Mário Ribeiro Airport,Montes Claros,MG,SE,-16.706919,-43.818901,ident
+SBML,MII,Frank Miloye Milenkowichi–Marília State Airport,Marília,SP,SE,-22.196899,-49.926485,ident
+SBMO,MCZ,Zumbi dos Palmares International Airport,Maceió,AL,NE,-9.512559,-35.791839,ident
+SBMQ,MCP,Macapá - Alberto Alcolumbre International Airport,Macapá,AP,N,0.050664,-51.072201,ident
+SBMS,MVF,Dix-Sept Rosado Airport,Mossoró,RN,NE,-5.20192,-37.3643,ident
+SBMY,MNX,Manicoré Airport,Manicoré,AM,N,-5.81138,-61.278301,ident
+SBNF,NVT,Ministro Victor Konder International Airport,Navegantes,SC,S,-26.879431,-48.650979,ident
+SBNM,GEL,Santo Ângelo Airport,Santo Ângelo,RS,S,-28.282503,-54.169623,ident
+SBNT,,Natal Air Force Base,Natal,RN,NE,-5.91142,-35.2477,ident
+SBPA,POA,Porto Alegre-Salgado Filho International Airport,Porto Alegre,RS,S,-29.993984,-51.167482,ident
+SBPB,PHB,Parnaíba - Prefeito Doutor João Silva Filho International Airport,Parnaíba,PI,NE,-2.89375,-41.731998,ident
+SBPC,POO,Poços de Caldas - Embaixador Walther Moreira Salles Airport,Poços De Caldas,MG,SE,-21.842529,-46.569768,ident
+SBPF,PFB,Lauro Kurtz Airport,Passo Fundo,RS,S,-28.243976,-52.32777,ident
+SBPG,PGZ,Ponta Grossa Airport - Comandante Antonio Amilton Beraldo,Ponta Grossa,PR,S,-25.184476,-50.143822,ident
+SBPJ,PMW,Brigadeiro Lysias Rodrigues Airport,Palmas,TO,N,-10.2915,-48.356998,ident
+SBPK,PET,João Simões Lopes Neto International Airport,Pelotas,RS,S,-31.717189,-52.327796,ident
+SBPL,PNZ,Senador Nilo Coelho Airport,Petrolina,PE,NE,-9.362422,-40.569098,ident
+SBPO,PTO,Juvenal Loureiro Cardoso Airport,Pato Branco,PR,S,-26.217184,-52.694463,ident
+SBPP,PMG,Ponta Porã Airport,Ponta Porã,MS,CO,-22.549601,-55.702599,ident
+SBPS,BPS,Porto Seguro International Airport,Porto Seguro,BA,NE,-16.438426,-39.080584,ident
+SBPV,PVH,Governador Jorge Teixeira de Oliveira International Airport,Porto Velho,RO,N,-8.708491,-63.902338,ident
+SBQV,,Pedro Otacílio Figueiredo Airport,Vitória da Conquista,BA,NE,-14.862567,-40.863186,manual
+SBRB,RBR,Rio Branco-Plácido de Castro International Airport,Rio Branco,AC,N,-9.869031,-67.893984,ident
+SBRD,ROO,Maestro Marinho Franco Airport,Rondonópolis,MT,CO,-16.584292,-54.724803,ident
+SBRF,REC,Recife/Guararapes - Gilberto Freyre International Airport,Recife,PE,NE,-8.12747,-34.922961,ident
+SBRG,RIG,Rio Grande Regional Airport,Rio Grande,RS,S,-32.083065,-52.167184,manual
+SBRJ,SDU,Santos Dumont Airport,Rio de Janeiro,RJ,SE,-22.910397,-43.16282,ident
+SBRP,RAO,Leite Lopes Airport,Ribeirão Preto,SP,SE,-21.134314,-47.774053,ident
+SBSG,NAT,Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport,Natal,RN,NE,-5.769822,-35.36661,ident
+SBSI,OPS,Presidente João Batista Figueiredo Airport,Sinop,MT,CO,-11.885001,-55.586109,ident
+SBSJ,SJK,Professor Urbano Ernesto Stumpf Airport,São José Dos Campos,SP,SE,-23.2292,-45.8615,ident
+SBSL,SLZ,Marechal Cunha Machado International Airport,São Luís,MA,NE,-2.586386,-44.235008,ident
+SBSM,RIA,Santa Maria Airport,Santa Maria,RS,S,-29.711399,-53.688202,ident
+SBSN,STM,Santarém - Maestro Wilson Fonseca International Airport,Santarém,PA,N,-2.422423,-54.79306,ident
+SBSO,SMT,Adolino Bedin Regional Airport,Sorriso,MT,CO,-12.479177,-55.672341,ident
+SBSP,CGH,Congonhas–Deputado Freitas Nobre Airport,São Paulo,SP,SE,-23.627657,-46.654601,ident
+SBSR,SJP,Prof. Eribelto Manoel Reino State Airport,São José do Rio Preto,SP,SE,-20.817113,-49.406963,ident
+SBSV,SSA,Deputado Luiz Eduardo Magalhães International Airport,Salvador,BA,NE,-12.908611,-38.322498,ident
+SBTB,TMT,Trombetas Airport,Oriximiná,PA,N,-1.4896,-56.396801,ident
+SBTC,UNA,Una-Comandatuba Airport,Una,BA,NE,-15.354358,-38.998729,ident
+SBTD,TOW,Toledo - Luiz Dalcanale Filho Municipal Airport,Toledo,PR,S,-24.6863,-53.697498,ident
+SBTE,THE,Senador Petrônio Portela Airport,Teresina,PI,NE,-5.06025,-42.823712,ident
+SBTF,TFF,Tefé Airport,Tefé,AM,N,-3.38294,-64.724098,ident
+SBTG,TJL,Plínio Alarcom Airport,Três Lagoas,MS,CO,-20.752643,-51.682026,ident
+SBTT,TBT,Tabatinga International Airport,Tabatinga,AM,N,-4.25567,-69.935799,ident
+SBTU,TUR,Tucuruí Airport,Tucuruí,PA,N,-3.78601,-49.720299,ident
+SBUA,SJL,São Gabriel da Cachoeira Airport,São Gabriel da Cachoeira,AM,N,-0.14835,-66.9855,ident
+SBUF,PAV,Paulo Afonso Airport,Paulo Afonso,BA,NE,-9.40088,-38.250599,ident
+SBUG,URG,Rubem Berta Airport,Uruguaiana,RS,S,-29.7822,-57.0382,ident
+SBUL,UDI,Ten. Cel. Aviador César Bombonato Airport,Uberlândia,MG,SE,-18.883579,-48.225936,ident
+SBUR,UBA,Mário de Almeida Franco Airport,Uberaba,MG,SE,-19.765036,-47.964805,ident
+SBUY,RPU,Urucu Airport,Urucu,AM,N,-4.884263,-65.355421,ident
+SBVC,VDC,Glauber de Andrade Rocha Airport,Vitória da Conquista,BA,NE,-14.907885,-40.914804,manual
+SBVG,VAG,Major Brigadeiro Trompowsky Airport,Varginha,MG,SE,-21.591375,-45.474116,ident
+SBVH,BVH,Brigadeiro Camarão Airport,Vilhena,RO,N,-12.6944,-60.098301,ident
+SBVT,VIX,Eurico de Aguiar Salles International Airport,Vitória,ES,SE,-20.258,-40.285,ident
+SBZM,IZA,Presidente Itamar Franco Airport,Juiz de Fora,MG,SE,-21.513086,-43.173069,ident
+SDAG,GDR,Angra dos Reis Airport,Angra dos Reis,RJ,SE,-22.9753,-44.307098,ident
+SDCG,OLC,Senadora Eunice Micheles Airport,São Paulo De Olivença,AM,N,-3.46907,-68.921056,ident
+SDCO,SOD,Sorocaba Airport,Sorocaba,SP,SE,-23.478001,-47.490002,ident
+SDIM,JTN,Itanhaém Airport,Itanhaém,SP,SE,-24.159729,-46.790604,ident
+SDIY,FEC,João Durval Carneiro Airport,Feira de Santana,BA,NE,-12.200694,-38.906164,ident
+SDLO,PBA,Fábio Perini Airport,Cairu,BA,NE,-13.5648,-38.939999,ident
+SDNM,NVM,Brigadeiro Eduardo Gomes Airport,Nova Mutum,MT,CO,-13.821021,-56.038591,ident
+SDOW,OIA,Ourilândia do Norte Airport,Ourilândia do Norte,PA,N,-6.762992,-51.04993,ident
+SDRS,REZ,Resende Airport,Resende,RJ,SE,-22.4785,-44.480301,ident
+SDTK,JPY,Paraty Airport,Paraty,RJ,SE,-23.224044,-44.7234,ident
+SDUB,UBT,Ubatuba Gastão Madeira State Airport,Ubatuba,SP,SE,-23.441122,-45.075814,ident
+SDWQ,ALT,Alenquer Municipal Airport,Alenquer,PA,N,-1.917,-54.7231,manual
+SDZG,JTA,Pedro Teixeira Castelo Airport,Tauá,CE,NE,-5.9334,-40.2975,ident
+SILC,LVR,Municipal Bom Futuro Airport,Lucas do Rio Verde,MT,CO,-13.037861,-55.95025,ident
+SIMK,FRC,Tenente Lund Pressoto Airport,Franca,SP,SE,-20.592199,-47.3829,ident
+SIRI,MUU,Barra Grande Airport,Maraú,BA,NE,-13.906082,-38.940804,ident
+SIZX,JUA,Inácio Luís do Nascimento Airport,Juara,MT,CO,-11.2966,-57.5495,ident
+SJHG,CFO,Confresa Airport,Confresa,MT,CO,-10.633296,-51.565836,ident
+SJRG,RIG,Rio Grande Regional Airport,Rio Grande,RS,S,-32.083065,-52.167184,ident
+SJTC,JTC,Bauru/Arealva–Moussa Nakhal Tobias State Airport,Bauru,SP,SE,-22.160755,-49.070325,manual
+SJZA,CJZ,Pedro Vieira Moreira Airport,Cajazeiras,PB,NE,-6.8827,-38.61583,manual
+SN6L,JSO,Dr. Luciano de Arruda Coelho Regional Airport,Sobral,CE,NE,-3.614769,-40.232208,ident
+SNAB,JAW,Araripina Airport,Araripina,PE,NE,-7.586417,-40.535431,ident
+SNAR,AMJ,Cirilo Queiróz Airport,Almenara,MG,SE,-16.165579,-40.684024,ident
+SNBA,BAT,Chafei Amsei Airport,Barretos,SP,SE,-20.584631,-48.594125,manual
+SNBR,BRA,Dom Ricardo Weberberger Airport,Barreiras,BA,NE,-12.0789,-45.008999,ident
+SNCL,MXQ,Lorenzo Airport,Cairu,BA,NE,-13.389444,-38.91,ident
+SNCP,EEA,Planalto Serrano Regional Airport,Correia Pinto,SC,S,-27.634128,-50.358253,ident
+SNCT,,Ubaporanga Airport,Caratinga,MG,SE,-19.7253,-42.112099,ident
+SNDC,RDC,Redenção Airport,Redenção,PA,N,-8.031188,-49.979687,ident
+SNDT,DTI,Diamantina Airport,Diamantina,MG,SE,-18.232000351,-43.6503982544,ident
+SNDV,DIQ,Brigadeiro Cabral Airport,Divinópolis,MG,SE,-20.180700302124,-44.870899200439,ident
+SNEB,JPE,Nagib Demachki Airport,Paragominas,PA,N,-3.019798,-47.316474,ident
+SNEE,VCC,Vacaria Airport,Vacaria,RS,S,-28.43248,-51.023322,ident
+SNFX,SXX,São Félix do Xingu Airport,São Félix do Xingu,PA,N,-6.6413,-51.9523,ident
+SNGA,GUZ,Guarapari Airport,Guarapari,ES,SE,-20.6465,-40.491901,ident
+SNGI,GNM,Guanambi Airport,Guanambi,BA,NE,-14.2082,-42.746101,ident
+SNGN,QGP,Garanhuns Airport,Garanhuns,PE,NE,-8.83428,-36.4716,ident
+SNGX,,Guaxupé Airport,Guaxupé,MG,SE,-21.325766,-46.730835,ident
+SNHS,SET,Santa Magalhães Airport,Serra Talhada,PE,NE,-8.061433,-38.328888,ident
+SNIG,QIG,Iguatu Airport,Iguatu,CE,NE,-6.346319,-39.294448,ident
+SNJD,,Fazenda Jardim,Chapadão do Céu,GO,CO,-18.43107,-52.658446,ident
+SNJM,JMA,Aeroporto Elias Breder Airport,Manhuaçu,MG,SE,-20.259722,-42.183887,ident
+SNJR,JDR,Prefeito Octávio de Almeida Neves Airport,São João Del Rei,MG,SE,-21.085638,-44.225299,ident
+SNKE,,Fazenda São Francisco Airstrip,Morada Nova de Minas,MG,SE,-18.581944,-45.321389,ident
+SNLN,LHN,Linhares Municipal Airport,Linhares,ES,SE,-19.355202,-40.07128,ident
+SNMA,MTE,Monte Alegre Airport,Monte Alegre,PA,N,-1.9958,-54.0742,ident
+SNMZ,PTQ,Porto de Moz Airport,Porto de Moz,PA,N,-1.741307,-52.236026,ident
+SNNU,NNU,Nanuque Airport,Nanuque,MG,SE,-17.823158,-40.329662,ident
+SNOB,,Sobral Public Airport,Sobral,CE,NE,-3.67889,-40.336802,ident
+SNOS,PSW,José Figueiredo Municipal Airport,Passos,MG,SE,-20.731838,-46.662011,ident
+SNOX,ORX,Oriximiná Airport,Oriximiná,PA,N,-1.71408,-55.836201,ident
+SNPD,POJ,Patos de Minas Airport,Patos de Minas,MG,SE,-18.672673,-46.491292,ident
+SNPJ,,Patrocínio Airport,Patrocínio,MG,SE,-18.909400939941406,-46.98270034790039,ident
+SNRJ,JRT,Juruti Airport,Juruti,PA,N,-2.186667,-56.090279,manual
+SNRU,CAU,Caruaru Airport,Caruaru,PE,NE,-8.28239,-36.0135,ident
+SNSM,OPP,Salinópolis Airport,Salinópolis,PA,N,-0.696111,-47.336111,ident
+SNSS,IAL,Salinas Municipal Airport,Salinas,MG,SE,-16.2083,-42.321999,ident
+SNTF,TXF,9 de Maio - Teixeira de Freitas Airport,Teixeira de Freitas,BA,NE,-17.524392,-39.668499,ident
+SNTI,OBI,Óbidos Municipal Airport,Óbidos,PA,N,-1.867981,-55.514596,ident
+SNTO,TFL,Juscelino Kubitscheck Airport,Teófilo Otoni,MG,SE,-17.8923,-41.513599,ident
+SNTS,JPO,Aeroporto Brigadeiro Firmino Ayres,Patos,PB,NE,-7.03899,-37.251598,ident
+SNUH,,Piumhi Airport,Piumhi,MG,SE,-20.438600540200003,-45.9928016663,ident
+SNUI,AIY,Araçuaí Airport,Araçuaí,MG,SE,-16.851571,-42.045633,ident
+SNVB,VAL,Valença Airport,Valença,BA,NE,-13.2965,-38.992401,ident
+SNVC,,Viçosa Airport,Viçosa,MG,SE,-20.744722,-42.841946,ident
+SNVS,BVS,Breves Airport,Breves,PA,N,-1.63653,-50.4436,ident
+SNWS,JCS,Crateús Airport,Crateús,CE,NE,-5.21135,-40.704201,ident
+SNYA,GGF,Almeirim Airport,Almeirim,PA,N,-1.479524,-52.578214,ident
+SNZA,PPY,Pouso Alegre Airport,Pouso Alegre,MG,SE,-22.2892,-45.919102,ident
+SNZR,PYT,Pedro Rabelo de Souza Airport,Paracatu,MG,SE,-17.242599,-46.883099,ident
+SSAP,APU,Captain João Busse Airport,Apucarana,PR,S,-23.609099,-51.384301,ident
+SSBZ,BZC,Umberto Modiano Airport,Cabo Frio,RJ,SE,-22.770881,-41.96308,manual
+SSCK,CCI,Olavo Cecco Rigon Airport,Concórdia,SC,S,-27.180511,-52.051755,ident
+SSCN,CEL,Canela Airport,Canela,RS,S,-29.370091,-50.831729,ident
+SSCP,CKO,Cornélio Procópio Airport,Cornélio Procópio,PR,S,-23.152711,-50.602868,ident
+SSCT,GGH,Engenheiro Gastão de Mesquita Filho Airport,Cianorte,PR,S,-23.69157,-52.642091,ident
+SSER,ERM,Erechim Airport,Erechim,RS,S,-27.663614,-52.271489,ident
+SSFB,FBE,Paulo Abdala Airport,Francisco Beltrão,PR,S,-26.05938,-53.063827,ident
+SSGG,GPB,Tancredo Thomas de Faria Airport,Guarapuava,PR,S,-25.388327,-51.52349,manual
+SSGY,GGJ,Guaíra Airport,Guaíra,PR,S,-24.0811,-54.1917,ident
+SSJA,JCB,Santa Terezinha Airport,Joaçaba,SC,S,-27.171514,-51.553327,ident
+SSKM,CBW,Campo Mourão Airport,Campo Mourão,PR,S,-24.009199,-52.3568,ident
+SSKW,OAL,Cacoal Airport,Cacoal,RO,N,-11.496,-61.4508,ident
+SSLT,ALQ,Alegrete Novo Airport,Alegrete,RS,S,-29.811595,-55.894707,ident
+SSOE,SQX,São Miguel do Oeste Hélio Wasum Airport,São Miguel do Oeste,SC,S,-26.781601,-53.503502,ident
+SSOG,APX,Arapongas Airport,Arapongas,PR,S,-23.352636,-51.491967,ident
+SSOU,AIR,Aripuanã Airport,Aripuanã,MT,CO,-10.187375,-59.457469,ident
+SSPB,,Fazenda São José do Pontal Airport,Ribas do Rio Pardo,MS,CO,-20.651944,-53.598889,ident
+SSPG,PNG,Paranaguá Airport,Paranaguá,PR,S,-25.5401,-48.5312,ident
+SSPI,PVI,Paranavaí Airport,Paranavaí,PR,S,-23.089899,-52.488499,ident
+SSRS,,Rancho Sumidor Airport,Pouso Redondo,SC,S,-27.19232,-49.832029,ident
+SSSB,JBS,São Borja Airport,São Borja,RS,S,-28.6549,-56.034599,ident
+SSSC,CSU,Santa Cruz do Sul Airport,Santa Cruz do Sul,RS,S,-29.684099,-52.412201,ident
+SSTE,TSQ,Torres Airport,Torres,RS,S,-29.4149,-49.810001,manual
+SSUM,UMU,Orlando de Carvalho Airport,Umuarama,PR,S,-23.7987,-53.313801,ident
+SSUV,UVI,José Cleto Airport,União da Vitória,PR,S,-26.233224,-51.066754,ident
+SSVL,,Fazenda Santa Claudina Airport,Caarapó,MS,CO,-22.521667,-54.677776,ident
+SSZR,SRA,Luis Alberto Lehr Airport,Santa Rosa,RS,S,-27.90658,-54.520628,ident
+SSZW,,Usina Coruripe - Filial Limeira do Oeste Airport,Limeira Do Oeste,MG,SE,-19.520191,-50.654031,ident
+SWBC,BAZ,Barcelos Airport,Barcelos,AM,N,-0.981191,-62.918603,ident
+SWBE,JSB,Walfrido Salmito de Almeida Airport,São Benedito,CE,NE,-4.042841,-40.893813,ident
+SWBG,LCB,André Antônio Maggi Airport,Pontes e Lacerda,MT,CO,-15.1934,-59.3848,ident
+SWBR,RBB,Borba Airport,Borba,AM,N,-4.40634,-59.602402,ident
+SWCA,CAF,Carauari Airport,Carauari,AM,N,-4.871473,-66.897552,ident
+SWEI,ERN,Eirunepé Airport,Eirunepé,AM,N,-6.639533,-69.879709,ident
+SWEK,CQA,Canarana Airport,Canarana,MT,CO,-13.576545,-52.268296,ident
+SWFX,SXO,São Félix do Araguaia Airport,São Félix Do Araguaia,MT,CO,-11.6324,-50.689602,ident
+SWGI,GRP,Gurupi Airport,Gurupi,TO,N,-11.7396,-49.132198,ident
+SWGN,AUX,Araguaína Airport,Araguaína,TO,N,-7.22787,-48.240501,ident
+SWHP,GGB,Frederico Carlos Müller Airport,Água Boa,MT,CO,-14.019959,-52.152003,ident
+SWHT,HUW,Humaitá Airport,Humaitá,AM,N,-7.532120227810001,-63.072101593,ident
+SWIQ,MQH,Minaçu Airport,Minaçu,GO,CO,-13.5491,-48.195301,manual
+SWJN,JIA,Juína Airport,Juína,MT,CO,-11.419444,-58.701668,ident
+SWKO,CIZ,Danilson Municipal Airport,Coari,AM,N,-4.13406,-63.132599,ident
+SWKQ,NSR,Serra da Capivara Airport,São Raimundo Nonato,PI,NE,-9.083392,-42.644656,ident
+SWLB,LBR,Lábrea Airport,Lábrea,AM,N,-7.27897,-64.769501,ident
+SWLC,RVD,General Leite de Castro Airport,Rio Verde,GO,CO,-17.834723,-50.956112,ident
+SWMW,MBZ,Maués Airport,Maués,AM,N,-3.37217,-57.7248,ident
+SWOB,FBA,Fonte Boa Airport,Fonte Boa,AM,N,-2.5326099395800004,-66.0831985474,ident
+SWPI,PIN,Parintins Airport,Parintins,AM,N,-2.673521,-56.777625,ident
+SWPY,,Primavera do Leste Airport,Primavera Do Leste,MT,CO,-15.565556,-54.337776,ident
+SWRD,,Chácara Rondoagro Airport,Alto Garças,MT,CO,-11.731945,-62.709045,ident
+SWSI,,Pousada Amazônia Fishing Lodge Airstrip,Jacareacanga,PA,N,-9.13939,-57.049462,ident
+SWTP,IRZ,Tapuruquara Airport,Santa Isabel do Rio Negro,AM,N,-0.378604,-64.992558,ident
+SWTS,TGQ,Tangará da Serra Airport,Tangará da Serra,MT,CO,-14.662,-57.443744,ident
+SWVC,VLP,Vila Rica Airport,Vila Rica,MT,CO,-9.981057,-51.140358,ident
+SWYN,IUP,Apuí Airport,Apuí,AM,N,-7.172773,-59.8396,ident

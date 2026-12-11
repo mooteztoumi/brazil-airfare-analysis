@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazil's Domestic Airfare Dashboard</title>
+<style>
+:root {
+  --canvas: {{CANVAS}}; --wall: {{WALL}}; --card: {{CARD}}; --card-alt: {{CARD_ALT}}; --edge: {{EDGE}};
+  --text: {{TEXT}}; --text2: {{TEXT2}}; --text3: {{TEXT3}};
+  --green: {{GREEN}}; --yellow: {{YELLOW}}; --blue: {{BLUE}}; --coral: {{CORAL}};
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--canvas); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+aside { background: var(--wall); padding: 20px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.brand small { color: var(--green); font-weight: 700; font-size: 11px; letter-spacing: .12em; }
+.brand h2 { margin: 2px 0 8px; font-size: 21px; font-weight: 700; }
+.flag { display: flex; height: 4px; border-radius: 2px; overflow: hidden; }
+.flag i:nth-child(1) { flex: 1; background: {{FLAG_GREEN}}; } .flag i:nth-child(2) { flex: 1; background: {{FLAG_YELLOW}}; } .flag i:nth-child(3) { flex: 1.15; background: {{FLAG_BLUE}}; }
+nav { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+nav button { all: unset; cursor: pointer; padding: 10px 14px; border-radius: 6px; color: var(--text2); font-size: 14px; border-left: 4px solid transparent; transition: background .15s, color .15s; }
+nav button:hover { background: var(--card); color: var(--text); }
+nav button.active { background: #12305F; color: var(--text); font-weight: 600; border-left-color: var(--green); }
+nav button:focus-visible { outline: 2px solid var(--yellow); }
+.control label { display: block; color: var(--text2); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+select { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--edge); border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 13px; }
+.seg { display: flex; background: var(--card); border: 1px solid var(--edge); border-radius: 6px; overflow: hidden; }
+.seg button { all: unset; flex: 1; text-align: center; padding: 7px 0; font-size: 13px; color: var(--text2); cursor: pointer; }
+.seg button.on { background: var(--green); color: #04122B; font-weight: 700; }
+.note { margin-top: auto; color: var(--text3); font-size: 11px; line-height: 1.45; }
+main { padding: 18px 24px 24px; min-width: 0; }
+header h1 { margin: 0; font-size: 26px; font-weight: 700; }
+header p { margin: 6px 0 16px; color: var(--text2); font-size: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kpi { background: var(--card); border: 1px solid var(--edge); border-radius: 10px; padding: 12px 14px 12px 18px; position: relative; overflow: hidden; }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, var(--green)); }
+.kpi .lbl { color: var(--text2); font-size: 13px; }
+.kpi .val { font-size: 28px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.grid { display: grid; gap: 16px; }
+.g-hero { grid-template-columns: 1.6fr 1fr; grid-template-rows: 300px 300px; }
+.g-hero .tall { grid-row: span 2; }
+.g-2x2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 300px; }
+.g-stack { grid-template-columns: 1fr; }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; min-width: 0; }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.card .sub { color: var(--text2); font-size: 12px; margin: 2px 0 4px; }
+.chart { flex: 1; min-height: 0; }
+.h260 { height: 300px; } .h380 { height: 400px; } .h560 { height: 600px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: right; color: var(--text2); font-weight: 600; padding: 8px 10px; background: #12305F; position: sticky; top: 0; }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--edge); }
+tbody tr:nth-child(even) { background: var(--card-alt); }
+tbody tr { cursor: pointer; } tbody tr:hover { background: #16335F; }
+.tablewrap { overflow: auto; flex: 1; }
+.up { color: var(--coral); } .down { color: var(--green); }
+.method { grid-template-columns: 1fr 1fr; }
+.method h4 { color: var(--green); margin: 14px 0 6px; font-size: 15px; } .method h4:first-child { margin-top: 0; }
+.method p { margin: 0 0 6px; color: var(--text); font-size: 13.5px; line-height: 1.5; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.modal { position: fixed; inset: 0; background: rgba(2, 8, 20, .72); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+.modal.open { display: flex; }
+.modal .box { background: var(--canvas); border: 1px solid var(--edge); border-radius: 12px; width: min(1150px, 100%); max-height: 100%; overflow: auto; padding: 18px 22px; }
+.modal .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal .top h2 { margin: 0; font-size: 22px; }
+.btn { all: unset; cursor: pointer; background: #12305F; padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+.btn:hover { background: var(--edge); }
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; align-items: stretch; }
+.filters .control { background: var(--card); border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px; }
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  .kpis, .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-hero, .g-2x2, .method { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 320px; }
+  .g-hero .tall { grid-row: auto; }
+  main { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><small>BRASIL · ANAC</small><h2>Domestic Airfare</h2><div class="flag"><i></i><i></i><i></i></div></div>
+    <nav id="nav"></nav>
+    <div class="control"><label for="year">Year (cards, map, table)</label><select id="year"></select></div>
+    <div class="control"><label>Fare basis</label><div class="seg" id="basis"><button data-v="real" class="on">Real R$</button><button data-v="nom">Nominal R$</button></div></div>
+    <div class="note">Seats = seats sold at published adult fares (one-way legs), not passengers. Month = purchase month. Real = IPCA-adjusted, Aug-2026 R$. 2026 = Jan–Aug.<br><br>Sources: ANAC, IBGE/BCB, ANP, FRED, OurAirports.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="modalbox"></div></div>
+<script>/*ECHARTS*/</script>
+<script>
+/*DATA*/
+/*GEO*/
+const C = { canvas: "{{CANVAS}}", wall: "{{WALL}}", card: "{{CARD}}", edge: "{{EDGE}}", text: "{{TEXT}}", text2: "{{TEXT2}}", text3: "{{TEXT3}}",
+  green: "{{GREEN}}", yellow: "{{YELLOW}}", blue: "{{BLUE}}", coral: "{{CORAL}}", amber: "{{AMBER}}" };
+const AIR = DATA.colors.airlines, BANDS = DATA.colors.bands, GROUPS = DATA.groups;
+const YEARS = Object.keys(DATA.kpi).map(Number);
+const LAST = Math.max(...YEARS);
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const state = { page: "overview", year: 2025, basis: "real", region: "All", group: "All", comp: "2011 → 2025" };
+echarts.registerMap("BR", BR_GEO);
+
+const fmt = {
+  brl: v => v == null ? "–" : "R$ " + Math.round(v).toLocaleString("en-US"),
+  brl2: v => v == null ? "–" : "R$ " + v.toFixed(2),
+  pct: (v, d = 0) => v == null ? "–" : (v * 100).toFixed(d) + "%",
+  spct: (v, d = 1) => v == null ? "–" : Math.abs(v * 100) < 0.5 * Math.pow(10, -d) ? (0).toFixed(d) + "%" : (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%",
+  int: v => v == null ? "–" : Math.round(v).toLocaleString("en-US"),
+  km: v => v == null ? "–" : Math.round(v).toLocaleString("en-US") + " km",
+};
+const charts = [];
+function chart(el, option) {
+  const c = echarts.init(el, null, { renderer: "canvas" });
+  c.setOption(Object.assign({
+    backgroundColor: "transparent", textStyle: { color: C.text2, fontFamily: "Segoe UI, system-ui, sans-serif" },
+    animationDuration: 500,
+    tooltip: { trigger: "axis", backgroundColor: "#04122B", borderColor: C.edge, textStyle: { color: C.text, fontSize: 12 } },
+    grid: { left: 56, right: 24, top: 58, bottom: 30 },
+  }, option));
+  charts.push(c); return c;
+}
+const axisCat = (data, extra = {}) => Object.assign({ type: "category", data, axisLine: { lineStyle: { color: C.edge } },
+  axisTick: { show: false }, axisLabel: { color: C.text2 } }, extra);
+const axisVal = (name, extra = {}) => Object.assign({ type: "value", name, nameTextStyle: { color: C.text3, fontSize: 11 },
+  splitLine: { lineStyle: { color: C.edge, type: "dotted" } }, axisLabel: { color: C.text2 } }, extra);
+const legend = { top: 0, left: 0, textStyle: { color: C.text2, fontSize: 12 }, icon: "circle", itemWidth: 9, itemHeight: 9 };
+const line = (name, data, color, extra = {}) => Object.assign({ name, type: "line", data, smooth: false, symbol: "circle",
+  symbolSize: 5, lineStyle: { width: 2.5, color }, itemStyle: { color } }, extra);
+const ref = (v, label, color = C.text3) => ({ silent: true, symbol: "none", lineStyle: { color, type: "dashed" },
+  label: { formatter: label, color, position: "insideEndTop" }, data: [{ yAxis: v }] });
+const kpi = (label, value, accent, cls = "") =>
+  `<div class="kpi" style="--accent:${accent}"><div class="lbl">${label}</div><div class="val ${cls}">${value}</div></div>`;
+const card = (id, title, sub, cls = "") => `<div class="card ${cls}"><h3>${title}</h3><div class="sub">${sub}</div><div class="chart" id="${id}"></div></div>`;
+const hdr = (t, s) => `<header><h1>${t}</h1><p>${s}</p></header>`;
+const K = () => DATA.kpi[state.year];
+const fareSel = k => state.basis === "real" ? k.fare_real : k.fare_nom;
+
+const PAGES = [
+  ["overview", "Overview"], ["why", "Why fares rose"], ["when", "When people buy"],
+  ["airlines", "Airlines & competition"], ["routes", "Route explorer"], ["fuel", "Fuel shocks"], ["method", "Methodology"]];
+
+function overview(m) {
+  const k = K();
+  m.innerHTML = hdr("Same routes, same real fares as 2011",
+    "The average real fare is up 8% since 2011 only because Brazilians now fly longer trips. Like-for-like prices are flat. Switch year and fare basis on the left.") +
+    `<div class="kpis">${kpi("Average fare · " + (state.basis === "real" ? "real" : "nominal"), fmt.brl(fareSel(k)), C.green)}
+     ${kpi("Real change vs previous year", fmt.spct(k.yoy), C.yellow, k.yoy > 0 ? "up" : "down")}
+     ${kpi("Same-route index, 2025 (2011 = 100)", DATA.pi.find(p => p[0] === 2025)[2].toFixed(1), C.green)}
+     ${kpi("Average trip distance", fmt.km(k.dist), C.blue)}</div>
+     <div class="grid g-hero">${card("c1", "Average fare vs like-for-like price · real, 2011 = 100", "The gap between the lines is the route-mix effect: longer trips, not higher prices", "tall")}
+     ${card("c2", "Monthly average fare", "By purchase month · " + (state.basis === "real" ? "real (Aug-2026 R$)" : "nominal R$"))}
+     ${card("c3", "Inflation explains the nominal rise", "Average fare per year, nominal vs real")}</div>`;
+  const yrs = DATA.pi.map(p => String(p[0]));
+  chart(c1, { legend, xAxis: axisCat(yrs), yAxis: axisVal("Index, 2011 = 100", { min: 70, max: 125 }),
+    series: [line("Average fare (all trips)", DATA.pi.map(p => p[1]), C.blue, { lineStyle: { width: 3, color: C.blue } }),
+             line("Same routes (like-for-like)", DATA.pi.map(p => p[2]), C.green, { lineStyle: { width: 3, color: C.green }, markLine: ref(100, "2011 level") })] });
+  const idx = state.basis === "real" ? 1 : 2;
+  chart(c2, { xAxis: axisCat(DATA.monthly.map(r => r[0]), { axisLabel: { color: C.text2, interval: 23, formatter: v => v.slice(0, 4) } }),
+    yAxis: axisVal("R$ per seat"), series: [line("Average fare", DATA.monthly.map(r => r[idx]), C.green, { symbol: "none", lineStyle: { width: 1.6, color: C.green } })] });
+  chart(c3, { legend, xAxis: axisCat(YEARS.map(String)), yAxis: axisVal("R$ per seat"),
+    series: [line("Nominal R$", YEARS.map(y => DATA.kpi[y].fare_nom), C.blue), line("Real (Aug-2026 R$)", YEARS.map(y => DATA.kpi[y].fare_real), C.green)] });
+}
+
+function why(m) {
+  const k = K();
+  const comps = Object.keys(DATA.ss);
+  m.innerHTML = hdr("Trips got 26% longer — at a fixed distance, prices barely moved",
+    "2011 → 2025: the average real fare rose R$50. Longer routes added R$74; prices at the same distance fell R$9 (interaction −R$15).") +
+    `<div class="kpis">${kpi("Average trip distance", fmt.km(k.dist), C.blue)}${kpi("Seats on 1,500 km+ routes", fmt.pct(k.longhaul), C.yellow)}
+     ${kpi("Real fare per km", fmt.brl2(k.brlkm), C.green)}
+     <div class="kpi" style="--accent:${C.text3}"><div class="lbl">Waterfall comparison</div><select id="comp" style="margin-top:8px">${comps.map(c => `<option ${c === state.comp ? "selected" : ""}>${c}</option>`).join("")}</select></div></div>
+     <div class="grid g-2x2">${card("c1", "What moved the average fare (real R$)", "Route mix vs price at the same distance")}
+     ${card("c2", "Seat share by trip distance", "Short trips gave way to long ones")}
+     ${card("c3", "At a fixed distance, the real fare is flat", "Real R$ (Aug-2026)")}
+     ${card("c4", "Top 150 city pairs: fare vs distance", state.year + " · bubble size = seats sold")}</div>`;
+  comp.onchange = e => { state.comp = e.target.value; render(); };
+  const parts = DATA.ss[state.comp].filter(p => p[0] !== "Total change");
+  const total = DATA.ss[state.comp].find(p => p[0] === "Total change")[1];
+  let acc = 0; const base = [], val = [], colors = [];
+  parts.forEach(([n, v]) => { base.push(v >= 0 ? acc : acc + v); val.push(Math.abs(v)); colors.push(v >= 0 ? C.yellow : C.green); acc += v; });
+  base.push(Math.min(0, total)); val.push(Math.abs(total)); colors.push(C.blue);
+  const labels = parts.map(p => p[0]).concat(["Total"]), signed = parts.map(p => p[1]).concat([total]);
+  chart(c1, { tooltip: { trigger: "item", formatter: p => `${labels[p.dataIndex]}: ${signed[p.dataIndex] > 0 ? "+" : ""}R$ ${signed[p.dataIndex].toFixed(0)}` },
+    grid: { left: 56, right: 24, top: 30, bottom: 44 },
+    xAxis: axisCat(labels, { axisLabel: { color: C.text2, interval: 0, width: 110, overflow: "break" } }), yAxis: axisVal(""),
+    series: [{ type: "bar", stack: "w", data: base, itemStyle: { color: "transparent" }, emphasis: { disabled: true } },
+             { type: "bar", stack: "w", data: val.map((v, i) => ({ value: v, itemStyle: { color: colors[i], borderRadius: 3 } })), barWidth: "50%",
+               label: { show: true, position: "top", color: C.text, formatter: p => (signed[p.dataIndex] > 0 ? "+" : "−") + "R$ " + Math.abs(signed[p.dataIndex]).toFixed(0) } }] });
+  const yrs = [...new Set(DATA.bands.rows.map(r => r[0]))];
+  chart(c2, { legend, tooltip: { trigger: "axis", valueFormatter: v => v + "%" }, xAxis: axisCat(yrs.map(String)), yAxis: axisVal("", { max: 100, axisLabel: { formatter: "{value}%", color: C.text2 } }),
+    series: DATA.bands.labels.map((lab, i) => ({ name: lab, type: "bar", stack: "s", barWidth: "60%", itemStyle: { color: BANDS[i] },
+      data: yrs.map(y => (DATA.bands.rows.find(r => r[0] === y && r[1] === i) || [0, 0, 0])[2]) })) });
+  chart(c3, { legend, xAxis: axisCat(DATA.pi.map(p => String(p[0]))), yAxis: axisVal("Real R$", { scale: true }),
+    series: [line("Fare of a 1,000 km trip", DATA.pi.map(p => p[3]), C.green), line("Average fare", DATA.pi.map(p => p[4]), C.blue)] });
+  const agg = {};
+  DATA.routes.filter(r => r[0] === state.year).forEach(r => { const a = agg[r[3]] || (agg[r[3]] = [0, 0, 0]); a[0] += r[4]; a[1] += r[5]; a[2] += r[6]; });
+  const pts = Object.entries(agg).sort((a, b) => b[1][0] - a[1][0]).slice(0, 150).map(([k, a]) => [a[2] / a[0], a[1] / a[0], a[0], k]);
+  const smax = Math.max(...pts.map(p => p[2]));
+  chart(c4, { tooltip: { trigger: "item", formatter: p => `${p.data[3]}<br>${fmt.km(p.data[0])} · ${fmt.brl(p.data[1])}` },
+    grid: { left: 60, right: 24, top: 40, bottom: 40 },
+    xAxis: axisVal("Distance (km)", { nameLocation: "middle", nameGap: 26 }), yAxis: axisVal("Real R$"),
+    series: [{ type: "scatter", data: pts, symbolSize: d => 4 + 26 * Math.sqrt(d[2] / smax), itemStyle: { color: C.green, opacity: 0.65 } }] });
+}
+
+function when(m) {
+  m.innerHTML = hdr("Busy buying months are cheaper; December is the dearest",
+    "Month = when the ticket was SOLD, not flown. Index: each year's average = 100 (averaged over 2011–19 and 2022–25; COVID years excluded).") +
+    `<div class="grid g-stack">${card("c1", "Seats sold vs same-route fare, by purchase month", "May: 2nd-busiest month and among the cheapest · December: fewest sales, highest fares", "h260")}
+     ${card("c2", "Same-route fare index by year and purchase month", "Blue = cheaper than that year's average · yellow = dearer", "h560")}</div>`;
+  const p = DATA.pm_profile;
+  chart(c1, { legend, grid: { left: 48, right: 48, top: 58, bottom: 30 }, xAxis: axisCat(MONTHS), yAxis: [axisVal(""), axisVal("", { min: 80, max: 120, splitLine: { show: false } })],
+    series: [{ name: "Seats sold (index)", type: "bar", data: p.map(r => r[1]), itemStyle: { color: C.blue, borderRadius: [3, 3, 0, 0] }, barWidth: "55%" },
+             line("Same-route fare (index)", p.map(r => r[2]), C.green, { yAxisIndex: 1, lineStyle: { width: 3, color: C.green }, symbolSize: 7,
+               label: { show: true, color: C.text, position: "top" } })] });
+  const yrs = [...new Set(DATA.heat.map(h => h[0]))].sort((a, b) => b - a);
+  chart(c2, { tooltip: { trigger: "item", formatter: q => `${yrs[q.data[1]]} ${MONTHS[q.data[0]]}: ${q.data[2]}` },
+    grid: { left: 52, right: 18, top: 34, bottom: 60 },
+    xAxis: axisCat(MONTHS, { position: "top" }), yAxis: axisCat(yrs.map(String)),
+    visualMap: { min: 80, max: 120, calculable: false, orient: "horizontal", left: "center", bottom: 0, text: ["dearer", "cheaper"], textStyle: { color: C.text2 },
+      inRange: { color: [C.blue, C.card, C.yellow] }, itemHeight: 220 },
+    series: [{ type: "heatmap", data: DATA.heat.map(h => [h[1] - 1, yrs.indexOf(h[0]), h[2]]),
+      label: { show: true, fontSize: 11, color: C.text, formatter: q => q.data[2] }, itemStyle: { borderColor: C.canvas, borderWidth: 1 } }] });
+}
+
+function airlines(m) {
+  const k = K();
+  m.innerHTML = hdr("Three airlines carry nearly every seat; LATAM grew from 27% to 44%",
+    "Webjet merged into GOL (2012), TRIP into Azul (2013), Avianca Brasil exited (2019). An HHI above 2,500 means a highly concentrated market.") +
+    `<div class="kpis">${kpi("Market concentration (HHI)", fmt.int(k.hhi), C.yellow)}${kpi("Airlines selling seats", k.airlines, C.blue)}
+     ${kpi("LATAM seat share", fmt.pct(k.latam), C.coral)}${kpi("Average real fare", fmt.brl(k.fare_real), C.green)}</div>
+     <div class="grid g-hero">${card("c1", "Seat share by airline group", "Seats sold at published adult fares, % of each year", "tall")}
+     ${card("c2", "Market concentration (HHI)", "0 = perfect competition · 10,000 = monopoly")}
+     ${card("c3", "Average real fare by airline", "Not adjusted for route mix")}</div>`;
+  const yrs = YEARS.map(String);
+  const val = (g, i) => YEARS.map(y => { const r = DATA.share.find(s => s[0] === y && s[1] === g); return r ? r[i] : null; });
+  chart(c1, { legend, tooltip: { trigger: "axis", valueFormatter: v => v == null ? "–" : v.toFixed(1) + "%" }, xAxis: axisCat(yrs, { boundaryGap: false }),
+    yAxis: axisVal("", { max: 100, axisLabel: { formatter: "{value}%", color: C.text2 } }),
+    series: GROUPS.map(g => ({ name: g, type: "line", stack: "a", symbol: "none", data: val(g, 2).map(v => v || 0),
+      lineStyle: { width: 1.5, color: AIR[g] }, itemStyle: { color: AIR[g] }, areaStyle: { color: AIR[g], opacity: 0.55 } })) });
+  chart(c2, { xAxis: axisCat(DATA.market.map(r => String(r[0]))), yAxis: axisVal("", { min: 0, max: 4000 }),
+    series: [line("HHI", DATA.market.map(r => r[1]), C.yellow, { lineStyle: { width: 3, color: C.yellow }, markLine: ref(2500, "Highly concentrated", C.coral) })] });
+  chart(c3, { legend, xAxis: axisCat(yrs), yAxis: axisVal("Real R$", { scale: true }),
+    series: ["Azul", "GOL", "LATAM"].map(g => line(g, val(g, 3), AIR[g], { symbol: "none" })) });
+}
+
+function routeRows(year, pyYtd) {
+  if (pyYtd) return DATA.routes_py_ytd.map(r => [year, r[0], r[1], r[2], r[3], r[4], 0]);
+  return DATA.routes.filter(r => r[0] === year);
+}
+function aggPairs(rows) {
+  const agg = {};
+  rows.filter(r => (state.region === "All" || r[1] === state.region) && (state.group === "All" || r[2] === state.group))
+    .forEach(r => { const a = agg[r[3]] || (agg[r[3]] = [0, 0, 0]); a[0] += r[4]; a[1] += r[5]; a[2] += r[6]; });
+  return agg;
+}
+function routes(m) {
+  const regions = [...new Set(Object.values(DATA.airports).map(a => a[3]))].sort();
+  const apAgg = {}; let S = 0, R = 0;
+  DATA.ap_rows.filter(r => r[0] === state.year && (state.group === "All" || r[2] === state.group)).forEach(r => {
+    const a = DATA.airports[r[1]]; if (state.region !== "All" && a[3] !== state.region) return;
+    apAgg[r[1]] = (apAgg[r[1]] || 0) + r[3]; S += r[3]; R += r[4]; });
+  const tot = DATA.totals.filter(t => t[0] === state.year).reduce((s, t) => s + t[3], 0);
+  const cur = aggPairs(routeRows(state.year)), prev = aggPairs(state.year === LAST ? routeRows(state.year, true) : routeRows(state.year - 1));
+  const top = Object.entries(cur).sort((a, b) => b[1][0] - a[1][0]).slice(0, 25);
+  m.innerHTML = hdr("Route explorer — where Brazil flies and what it costs",
+    "Bubbles = origin airports sized by seats sold in the selected year. Click a city pair in the table for its detail.") +
+    `<div class="filters"><div class="control"><label>Origin region</label><select id="reg"><option>All</option>${regions.map(r => `<option ${r === state.region ? "selected" : ""}>${r}</option>`).join("")}</select></div>
+     <div class="control"><label>Airline group</label><select id="grp"><option>All</option>${GROUPS.map(g => `<option ${g === state.group ? "selected" : ""}>${g}</option>`).join("")}</select></div>
+     ${kpi("Average real fare · selection", fmt.brl(R / S), C.green)}${kpi("Share of all seats · selection", fmt.pct(S / tot, 1), C.blue)}</div>
+     <div class="grid g-2x2" style="grid-auto-rows:560px">${card("c1", "Origin airports", state.year + " · selected filters")}
+     <div class="card"><h3>Top 25 city pairs (both directions)</h3><div class="sub">Sorted by seats sold · ${state.year} · click a row for detail</div>
+     <div class="tablewrap"><table><thead><tr><th>City pair</th><th>Seat share</th><th>Real fare</th><th>YoY</th><th>Distance</th></tr></thead><tbody>
+     ${top.map(([k, a]) => { const p = prev[k]; const y = p ? (a[1] / a[0]) / (p[1] / p[0]) - 1 : null;
+       return `<tr data-pair="${k}"><td>${k}</td><td>${fmt.pct(a[0] / tot, 1)}</td><td>${fmt.brl(a[1] / a[0])}</td><td class="${y > 0 ? "up" : "down"}">${fmt.spct(y)}</td><td>${fmt.km(a[2] / a[0])}</td></tr>`; }).join("")}
+     </tbody></table></div></div></div>`;
+  reg.onchange = e => { state.region = e.target.value; render(); };
+  grp.onchange = e => { state.group = e.target.value; render(); };
+  document.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => detail(tr.dataset.pair));
+  const mx = Math.max(...Object.values(apAgg));
+  chart(c1, { tooltip: { trigger: "item", formatter: p => p.data ? `${p.data[3]}<br>${fmt.int(p.data[2])} seats` : p.name },
+    geo: { map: "BR", roam: true, layoutCenter: ["50%", "52%"], layoutSize: "118%", itemStyle: { areaColor: "#0A2148", borderColor: C.edge }, emphasis: { itemStyle: { areaColor: "#12305F" }, label: { show: false } },
+      label: { show: false } },
+    series: [{ type: "scatter", coordinateSystem: "geo", data: Object.entries(apAgg).map(([k, s]) => [DATA.airports[k][0], DATA.airports[k][1], s, DATA.airports[k][2]]),
+      symbolSize: d => 3 + 30 * Math.sqrt(d[2] / mx), itemStyle: { color: C.green, opacity: 0.75, borderColor: C.text, borderWidth: 0.6 } }] });
+}
+
+function fuel(m) {
+  m.innerHTML = hdr("Same fuel shock, different response: 2022 fares stayed high, 2026 fell back",
+    "Index: same month of 2019 = 100, real terms. In March of both years fares jumped before Brazil's own jet-fuel price (ANP QAV) moved.") +
+    `<div class="grid g-stack">${card("c1", "Same-route real fare vs real jet-fuel price, 2019 – 2026", "Index, same month of 2019 = 100", "h380")}</div>
+     <div class="grid g-2x2" style="margin-top:16px">${card("c2", "2022", "Fuel stayed high and so did fares (Apr–Dec 112–137)")}${card("c3", "2026", "Fuel as high as 2022 (Apr–May 175–196); fares fell back to 93–102")}</div>`;
+  const F = DATA.fuel;
+  chart(c1, { legend, xAxis: axisCat(F.map(r => r[0]), { axisLabel: { color: C.text2, interval: 11, formatter: v => v.slice(0, 4) } }), yAxis: axisVal("", { min: 50 }),
+    series: [line("Same-route real fare", F.map(r => r[1]), C.green, { symbol: "none", lineStyle: { width: 2.2, color: C.green }, markLine: ref(100, "2019 level") }),
+             line("Jet fuel (ANP QAV, real)", F.map(r => r[2]), C.yellow, { symbol: "none", lineStyle: { width: 2.2, color: C.yellow } })] });
+  [[c2, "2022"], [c3, "2026"]].forEach(([el, y]) => {
+    const rows = F.filter(r => r[0].startsWith(y) && r[1] != null);
+    chart(el, { legend, xAxis: axisCat(rows.map(r => MONTHS[+r[0].slice(5) - 1])), yAxis: axisVal("", { min: 60, max: 220 }),
+      series: [line("Same-route real fare", rows.map(r => r[1]), C.green, { markLine: ref(100, "2019 level") }), line("Jet fuel (QAV)", rows.map(r => r[2]), C.yellow)] });
+  });
+}
+
+function method(m) {
+  const sw = c => `<span class="sw" style="background:${c}"></span>`;
+  m.innerHTML = hdr("Methodology, sources and caveats", "How every number on these pages was built, and what the data can and cannot say.") +
+    `<div class="grid method"><div class="card"><h4>The data</h4><p>ANAC Tarifas Aéreas Domésticas: every published adult fare sold for domestic flights, by airline, origin, destination and month, weighted by seats sold. 2011-01 to 2026-08. Data before July 2010 is a small sample and is excluded.</p>
+     <h4>Definitions</h4><p>Seats = seats sold at published adult fares (about 50–60% of domestic paid passengers; excludes group, frequent-flyer/award and restricted fares). A round trip counts as two one-way legs. Seats are a weight and a share, never total demand or passengers.</p>
+     <p>Month = the month the ticket was <b>sold</b>, not the month of travel.</p><p>Real = deflated with IPCA (BCB SGS 433) to August-2026 R$. Nominal = current R$.</p><p>Distance = great-circle distance between origin and destination airports (OurAirports).</p>
+     <h4>Colour logic (the Brazilian flag)</h4><p>${sw(C.green)}Green (verde) = the real, inflation-adjusted fare: the hero series on every page.</p><p>${sw(C.blue)}Blue (azul) = context and volume: nominal fares, averages, seats sold, cheaper-than-average cells.</p>
+     <p>${sw(C.yellow)}Yellow (amarelo) = cost shocks and highlights: jet fuel, increases, dearer-than-average cells.</p><p>${sw(C.coral)}Coral = fares going up. Airlines keep their brand hue: ${sw(AIR.Azul)}Azul ${sw(AIR.GOL)}GOL ${sw(AIR.LATAM)}LATAM.</p></div>
+     <div class="card"><h4>Methods</h4><p>Average fare = Σ(fare × seats) / Σ seats.</p><p>Same-route index: chained Törnqvist index over origin–destination routes, all airlines pooled (2011 = 100). It removes the effect of changes in which routes people fly.</p>
+     <p>Fare at 1,000 km: seat-weighted log-log fit of route fare on distance, per year.</p><p>Shift-share: change in average fare split into route mix (distance bands), price within bands, and interaction.</p>
+     <p>Purchase-month and fuel indices compare each route with itself in the same month (year average = 100, or the same month of 2019 = 100).</p>
+     <h4>Sources and limits</h4><p>ANAC (fares), IBGE/BCB (IPCA, BRL/USD), ANP (QAV jet fuel producer price, excl. ICMS), FRED (US Gulf jet fuel), OurAirports (coordinates).</p>
+     <p>No travel dates and no capacity (seats offered) data. Fare differences between airlines are not adjusted for route mix. 2026 covers January–August only. The HTML route explorer covers the top 200 city pairs of each year.</p></div></div>`;
+}
+
+function detail(pair) {
+  const rows = DATA.routes.filter(r => r[3] === pair);
+  const by = {}; rows.forEach(r => { const k = r[0] + "|" + r[2]; const a = by[k] || (by[k] = [0, 0]); a[0] += r[4]; a[1] += r[5]; });
+  const yr = {}; rows.forEach(r => { const a = yr[r[0]] || (yr[r[0]] = [0, 0, 0]); a[0] += r[4]; a[1] += r[5]; a[2] += r[6]; });
+  const cur = yr[state.year], base = yr[2011];
+  const yrs = YEARS.filter(y => yr[y]).map(String);
+  const groups = GROUPS.filter(g => rows.some(r => r[2] === g));
+  modalbox.innerHTML = `<div class="top"><h2>Route ${pair} · ${cur ? fmt.km(cur[2] / cur[0]) : ""}</h2><button class="btn" id="closebtn">← Back</button></div>
+    <div class="kpis">${kpi("Average real fare · " + state.year, cur ? fmt.brl(cur[1] / cur[0]) : "–", C.green)}
+    ${kpi("Airlines on this route · " + state.year, groups.filter(g => by[state.year + "|" + g]).length, C.blue)}
+    ${kpi("Real fare vs 2011", cur && base ? fmt.spct(cur[1] / cur[0] / (base[1] / base[0]) - 1, 0) : "–", C.coral)}
+    ${kpi("Years with data", yrs.length, C.yellow)}</div>
+    <div class="grid g-2x2">${card("d1", "Average real fare by airline", "Per year · real R$")}${card("d2", "Airline share on this route", "% of seats sold per year")}</div>`;
+  modal.classList.add("open");
+  document.getElementById("closebtn").onclick = () => { modal.classList.remove("open"); };
+  const yv = (g, f) => yrs.map(y => { const a = by[y + "|" + g]; return a ? f(a, y) : null; });
+  chart(d1, { legend, xAxis: axisCat(yrs), yAxis: axisVal("Real R$", { scale: true }), series: groups.map(g => line(g, yv(g, a => Math.round(a[1] / a[0])), AIR[g], { connectNulls: false })) });
+  chart(d2, { legend, tooltip: { trigger: "axis", valueFormatter: v => v == null ? "–" : v.toFixed(0) + "%" }, xAxis: axisCat(yrs, { boundaryGap: false }),
+    yAxis: axisVal("", { max: 100, axisLabel: { formatter: "{value}%", color: C.text2 } }),
+    series: groups.map(g => ({ name: g, type: "line", stack: "a", symbol: "none", data: yv(g, (a, y) => a[0] / yr[y][0] * 100).map(v => v || 0),
+      lineStyle: { width: 1.5, color: AIR[g] }, itemStyle: { color: AIR[g] }, areaStyle: { color: AIR[g], opacity: 0.55 } })) });
+}
+
+const RENDER = { overview, why, when, airlines, routes, fuel, method };
+function render() {
+  charts.splice(0).forEach(c => c.dispose());
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.p === state.page));
+  RENDER[state.page](main);
+}
+nav.innerHTML = PAGES.map(([k, n]) => `<button data-p="${k}">${n}</button>`).join("");
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { state.page = b.dataset.p; history.replaceState(null, "", "#" + b.dataset.p); render(); window.scrollTo(0, 0); });
+const H = decodeURIComponent(location.hash.slice(1)).split("|");
+if (RENDER[H[0]]) state.page = H[0];
+year.innerHTML = YEARS.slice().reverse().map(y => `<option ${y === state.year ? "selected" : ""} value="${y}">${y}${DATA.kpi[y].partial ? " (Jan–Aug)" : ""}</option>`).join("");
+year.onchange = e => { state.year = +e.target.value; render(); };
+basis.querySelectorAll("button").forEach(b => b.onclick = () => { state.basis = b.dataset.v;
+  basis.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+window.addEventListener("resize", () => charts.forEach(c => c.resize()));
+render();
+if (H[1]) detail(H[1]);
+</script>
+</body>
+</html>
