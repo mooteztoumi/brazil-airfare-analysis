@@ -11,6 +11,8 @@ Running record of what has been done in this project, decisions made, and open n
 - **Airport metadata available**: `airports.py` builds `airports.csv` (259 codes, from OurAirports: name, city, state, region N/NE/CO/SE/S, lat/lon). 244 match directly. 14 were recoded or replaced airports, mapped by hand and checked by city (e.g. SJTC→Bauru/Arealva SBAE, SBQV/SBVC are the old and new Vitória da Conquista airports). Only SBGS (6 seats in total) is unmatched. `add_route_info(df)` adds great-circle `distance_km` plus origin/dest state and region. Check: SBRJ–SBSP comes out at 365 km.
 - **Real fares available**: `ipca.py` holds the monthly IPCA (BCB SGS 433, 2002-01 to 2026-08) cached in `ipca_433.csv`. `load(..., real=True)` adds `fare_real` in base-month BRL. The base defaults to the latest IPCA month (currently 2026-08); pass `base=(year, month)` to change it. Refresh the series with `python ipca.py`.
 
+- **Git repository initialised (2026-12-11)**: `main` branch, first commit `d44d5f8`. `.gitignore` excludes the 2.5 GB of raw CSVs, `*.parquet`, `_build/`, `powerbi/`, `*.pbix`/`*.pbip` and `__pycache__`, but keeps the small lookup caches (`airports.csv`, `ipca_433.csv`, `fuel_fx.csv`). Tracked: 25 files, 7.9 MB. `README.md` is the portfolio write-up; `docs/index.html` is the HTML dashboard, ready for GitHub Pages; `docs/images/*.png` are the 7 page screenshots. Not yet pushed to GitHub (repo name decided: `brazil-airfare-analysis`, public).
+
 ## Data findings (from validating the build)
 
 - Clean: no nulls, no fare or seats <= 0. Fare ranges from 0.02 to 14,973.90 BRL (median 535). Seats per row range from 1 to 63,399 (median 2).
@@ -69,11 +71,24 @@ Built by Claude at the user's request. The user still plans to practise building
 
 ## Next steps
 
-1. The user reviews the dashboard and asks for changes. Edit `powerbi_build.py` / `html_template.html` and rebuild.
+1. Push to GitHub (`brazil-airfare-analysis`, public), enable Pages from `main` + `/docs`, then fix the `YOUR-USERNAME` placeholder in README.md.
+2. The user reviews the dashboard and asks for changes. Edit `powerbi_build.py` / `html_template.html` and rebuild.
 2. The user continues practising Power BI with their own file (build guide doc).
 3. Optional analysis: AZU's premium on shared routes; capacity data (ANAC statistical database) to explain 2022 vs 2026.
 
 ## Log
+
+### 2026-12-11
+
+Prepared the project for GitHub (user is a beginner; Claude did the setup).
+- Found an existing `git init` with all 296 raw CSVs staged (2.5 GB) and no commit. Cleared the index and rebuilt it behind a new `.gitignore`. Tracked size went 2.5 GB -> 7.9 MB.
+- Note: deletion had to be enabled for this folder so git could remove its own `.git/*.lock` files; without it every git command fails with "File exists".
+- Copied `~/anac_data/Brazil's Domestic Airfare Dashboard.html` to `docs/index.html` (3.6 MB) so GitHub Pages can serve it as a live demo. The 49 MB `.pbix` was deliberately left out of the repo.
+- Captured 7 full-page screenshots of the HTML dashboard (headless Chromium, 1600x1000 @2x) into `docs/images/`. No console errors on any page.
+- Wrote `README.md`: headline finding (nominal +137% vs like-for-like +0.8%), the 2022 fuel shock evidence, purchase-month correlation, market concentration, method, limitations, repo map and reproduce steps.
+- Set local git identity to Mootez / mootaztoumi07@gmail.com; renamed branch `master` -> `main`.
+- **Open**: the README's demo link still contains the `YOUR-USERNAME` placeholder; replace it after the GitHub username is known. Push + GitHub Pages ("Deploy from branch" -> `main` -> `/docs`) still to do.
+
 
 ### 2026-10-02 (8)
 - The user asked Claude to build the whole dashboard and export it as HTML. Delivered both files (see Finished dashboard). The path given ("mootaz127_kingtoumi\anac_data") doesn't exist; used the real `C:\Users\moota\anac_data`. "Airfaire" in the requested name was taken as "Airfare".
